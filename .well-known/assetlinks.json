@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "fr.mesfinances.app",
+    "sha256_cert_fingerprints": ["79:9D:26:34:C4:FA:16:DB:0D:89:BB:BF:F5:81:B8:B5:1D:7A:3D:CA:1D:F8:EE:94:13:5A:10:9E:63:D9:6C:99"]
+  }
+}]

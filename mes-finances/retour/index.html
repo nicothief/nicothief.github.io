@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7TKbBwqQfu2/deQBF4+CjKYB+xmv3KTn1264e16/wbA='; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Mes finances : retour de la banque</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0; padding: 2rem 1.25rem; background: #f6f7f9; color: #1d2330; }
+  main { max-width: 28rem; margin: auto; }
+  a.bouton, button { display: block; width: 100%; box-sizing: border-box; margin: 1rem 0; padding: .9rem; border: 0; border-radius: .7rem; font: inherit; font-weight: 600; text-align: center; text-decoration: none; background: #2f5bd3; color: #fff; }
+  button { background: #dfe4ee; color: #1d2330; }
+  p.petit { font-size: .85rem; color: #5a6275; }
+  @media (prefers-color-scheme: dark) { body { background: #14171d; color: #e6e9ef; } button { background: #2a2f3a; color: #e6e9ef; } p.petit { color: #9aa3b5; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Retour de la banque</h1>
+  <p id="etat">Ouverture de Mes finances…</p>
+  <a class="bouton" id="ouvrir" href="#">Ouvrir Mes finances</a>
+  <button id="copier" type="button">Copier l’adresse</button>
+  <p class="petit">Cette page n’envoie rien : elle ne fait que repasser l’adresse à l’application. Le code qu’elle contient ne sert à rien sans la clé gardée sur le téléphone.</p>
+</main>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var etat = document.getElementById('etat');
+  if (!p.has('code') && !p.has('error')) { etat.textContent = 'Aucun retour de banque dans cette adresse.'; return; }
+  var cible = location.host + location.pathname + location.search;
+  var lien = 'intent://' + cible + '#Intent;scheme=https;package=fr.mesfinances.app;end';
+  var a = document.getElementById('ouvrir');
+  a.href = lien;
+  etat.textContent = p.has('error') ? 'La banque a refusé ou l’autorisation a été annulée. Ouvre Mes finances pour voir le détail.' : 'Autorisation reçue. Si Mes finances ne s’est pas ouverte toute seule :';
+  document.getElementById('copier').addEventListener('click', function () {
+    var t = this;
+    navigator.clipboard.writeText(location.href).then(function () { t.textContent = 'Adresse copiée : reviens dans Mes finances'; }, function () { t.textContent = 'Copie impossible : copie la barre d’adresse'; });
+  });
+  setTimeout(function () { location.href = lien; }, 300);
+})();
+</script>
+</body>
+</html>
